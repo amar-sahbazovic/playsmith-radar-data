@@ -1,0 +1,41 @@
+# Hourly snapshot of public Roblox game stats. Public repo, so standard runners cost nothing.
+# Runs only on its schedule or by hand: never on pull requests, so outside code can't trigger it.
+# Optional secret CCUCHECK_API_KEY raises the CCU Check allowance. Secrets are masked in logs and never reach forks.
+name: Market radar
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'amar-sahbazovic/playsmith-radar-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Collect snapshot
+        env:
+          CCUCHECK_API_KEY: ${{ secrets.CCUCHECK_API_KEY }}
+        run: node radar/collect.mjs radar/config.json
+      - name: Score and report
+        run: node radar/score.mjs radar/config.json
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore(radar): snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q || { git pull -q --rebase && git push -q; }

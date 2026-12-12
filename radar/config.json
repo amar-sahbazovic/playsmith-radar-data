@@ -1,0 +1,24 @@
+{
+  "userAgent": "PlaysmithRadar/0.1 (market research; +https://github.com/amar-sahbazovic/playsmith-radar-data)",
+  "device": "computer",
+  "country": "all",
+  "sorts": [
+    "top-trending",
+    "up-and-coming",
+    "top-playing-now",
+    "top-revisited"
+  ],
+  "includeGenreTrendingSorts": true,
+  "watchlist": [],
+  "keepTrackingDays": 30,
+  "keepTrackingMinPlayers": 100,
+  "maxTracked": 400,
+  "requestSpacingMs": 1100,
+  "dataDir": "data",
+  "report": {
+    "breakoutMinPlayers": 500,
+    "risingMinPlayers": 200,
+    "openingMinDaysSinceUpdate": 21,
+    "top": 15
+  }
+}
