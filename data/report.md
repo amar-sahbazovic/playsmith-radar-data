@@ -1,6 +1,6 @@
-# Market radar, 2026-12-21T16:54Z
+# Market radar, 2026-12-21T23:34Z
 
-Source: Playsmith radar snapshots (Roblox public charts + watchlist), 832 games tracked. Player numbers are medians of the last complete UTC day. Cross-check before deciding (skill `trends`).
+Source: Playsmith radar snapshots (Roblox public charts + watchlist), 847 games tracked. Player numbers are medians of the last complete UTC day. Cross-check before deciding (skill `trends`).
 
 ## New since the last report
 
